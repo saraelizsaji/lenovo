@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara for Language Prefect | Class 12 C</title>
+  <meta name="description" content="Vote Sara for Language Prefect — Class 12 C. Real promises, principal-approved plans, and a commitment to making English class better for everyone." />
+
+  <style>
+    /* ================================================
+       DESIGN TOKENS
+    ================================================ */
+    :root {
+      --bg:           #faf9f6;
+      --bg-card:      #ffffff;
+      --bg-chip:      #f2f0eb;
+      --text-dark:    #1a1a1a;
+      --text-mid:     #4a4a4a;
+      --text-soft:    #7a7878;
+      --text-xsoft:   #a8a5a0;
+      --accent:       #b05c3a;        /* terracotta */
+      --accent-light: #f7ede7;
+      --accent-mid:   #d4795a;
+      --sage:         #5a7a5e;        /* sage green */
+      --sage-light:   #eaf1eb;
+      --border:       #e4e1db;
+      --border-dark:  #c8c4bc;
+      --shadow-sm:    0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md:    0 6px 24px rgba(0,0,0,0.09);
+      --shadow-lg:    0 16px 48px rgba(0,0,0,0.12);
+      --radius:       20px;
+      --radius-sm:    12px;
+      --radius-pill:  100px;
+      --transition:   0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      --font:         -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ================================================
+       RESET
+    ================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html { scroll-behavior: smooth; }
+
+    /* ================================================
+       BASE
+    ================================================ */
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-dark);
+      background-color: var(--bg);
+      /* Subtle architectural grid */
+      background-image:
+        linear-gradient(to right,  #e0ddd7 1px, transparent 1px),
+        linear-gradient(to bottom, #e0ddd7 1px, transparent 1px);
+      background-size: 40px 40px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================================================
+       LAYOUT
+    ================================================ */
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ================================================
+       TOP BAR
+    ================================================ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0 0;
+      margin-bottom: 60px;
+    }
+    .topbar-brand {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .topbar-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid rgba(176, 92, 58, 0.2);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+    }
+
+    /* ================================================
+       HERO
+    ================================================ */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 20px 70px;
+    }
+
+    /* Photo */
+    .photo-wrap {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid var(--border-dark);
+      margin-bottom: 32px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      background: #ece9e3;
+    }
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Election label */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: var(--sage-light);
+      border: 1px solid rgba(90, 122, 94, 0.25);
+      border-radius: var(--radius-pill);
+      padding: 7px 18px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '◆';
+      font-size: 0.45rem;
+      opacity: 0.7;
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 8vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .hero-name em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .meta-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* Decorative rule */
+    .section-rule {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 0 auto 56px;
+      opacity: 0.6;
+    }
+
+    /* ================================================
+       SECTION HEADER
+    ================================================ */
+    .section {
+      margin-bottom: 64px;
+    }
+    .section-header {
+      margin-bottom: 32px;
+    }
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-eyebrow::after {
+      content: '';
+      flex: 1;
+      max-width: 40px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.35;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      margin-top: 8px;
+      max-width: 520px;
+    }
+
+    /* ================================================
+       PROMISE CARDS GRID
+    ================================================ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 600px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      border-radius: 0 0 2px 2px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-dark);
+    }
+    .card:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Unique vs common tag */
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      margin-bottom: 16px;
+    }
+    .card-tag.unique {
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid rgba(176, 92, 58, 0.2);
+    }
+    .card-tag.common {
+      color: var(--sage);
+      background: var(--sage-light);
+      border: 1px solid rgba(90, 122, 94, 0.25);
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 14px;
+      display: block;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+    .card-list li::before {
+      content: '–';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0px;
+    }
+
+    .card-approved {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 14px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: var(--sage-light);
+      border: 1px solid rgba(90, 122, 94, 0.25);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+    }
+
+    /* ================================================
+       HIGHLIGHT BOX (older students)
+    ================================================ */
+    .highlight-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(176, 92, 58, 0.3);
+      border-radius: var(--radius);
+      padding: 30px 30px 30px 38px;
+      margin-bottom: 64px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .highlight-box::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-mid));
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+    .highlight-box-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .highlight-box-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .highlight-box-body {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+    .highlight-box-body strong {
+      color: var(--accent);
+    }
+
+
+    /* ================================================
+       COMPETITION / HOW IT WORKS
+    ================================================ */
+    .hiw-box {
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      margin-bottom: 64px;
+    }
+    .hiw-box .section-header {
+      margin-bottom: 24px;
+    }
+    .hiw-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 600px) {
+      .hiw-steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .hiw-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hiw-num {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 1.5px solid rgba(176, 92, 58, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .hiw-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .hiw-text span {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* ================================================
+       CALL TO ACTION
+    ================================================ */
+    .cta-section {
+      text-align: center;
+      padding: 16px 20px 64px;
+    }
+    .cta-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-xsoft);
+      margin-bottom: 14px;
+    }
+    .cta-heading {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    .cta-sub {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin-bottom: 36px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .vote-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 18px 52px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(176, 92, 58, 0.35);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      outline: none;
+    }
+    .vote-btn:hover {
+      background: #9a4d2e;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(176, 92, 58, 0.45);
+    }
+    .vote-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(176, 92, 58, 0.3);
+    }
+
+    .cta-details {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .detail-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-chip .placeholder {
+      color: var(--text-xsoft);
+      font-style: italic;
+    }
+
+    /* ================================================
+       QR SECTION
+    ================================================ */
+    .qr-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 64px;
+    }
+    .qr-box {
+      background: var(--bg-card);
+      border: 1.5px dashed var(--border-dark);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    .qr-placeholder-sq {
+      width: 110px; height: 110px;
+      border: 1.5px dashed var(--border-dark);
+      border-radius: var(--radius-sm);
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-chip);
+    }
+    .qr-placeholder-sq svg {
+      width: 36px; height: 36px;
+      color: var(--text-xsoft);
+    }
+    .qr-placeholder-sq span {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-xsoft);
+    }
+    .qr-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .qr-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 0.78rem;
+      color: var(--text-xsoft);
+      letter-spacing: 0.04em;
+    }
+    .footer-text strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ================================================
+       MODAL
+    ================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.55);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-icon {
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+    .modal-body strong {
+      color: var(--accent);
+    }
+    .modal-close {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 36px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .modal-close:hover {
+      background: #9a4d2e;
+      transform: translateY(-2px);
+    }
+
+    /* ================================================
+       SCROLL FADE-IN
+    ================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================================================
+       MOBILE TWEAKS
+     ================================================ */
+    @media (max-width: 480px) {
+      .page-wrap { padding: 0 16px 60px; }
+      .topbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .topbar-brand {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+      }
+      .topbar-pill {
+        font-size: 0.65rem;
+        padding: 4px 12px;
+      }
+      .hero { padding: 10px 10px 48px; }
+      .card { padding: 20px 18px; }
+      .highlight-box { padding: 22px 20px 22px 30px; }
+      .vote-btn { padding: 16px 36px; font-size: 0.9rem; width: 100%; max-width: 280px; }
+      .modal { padding: 32px 20px; }
+      .qr-box { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========= MODAL ========= -->
+  <div class="modal-overlay" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal">
+      <div class="modal-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/><path d="M12 3v3M12 18v3"/></svg>
+      </div>
+      <div class="modal-title" id="modalHeading">See you at the polls!</div>
+      <div class="modal-body">
+        Voting on <strong>15 June</strong>.<br />
+        Bring your friends — every vote matters.
+      </div>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">Confirm</button>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- ========= TOP BAR ========= -->
+    <div class="topbar" aria-hidden="false">
+      <span class="topbar-brand">Class 12 C &nbsp;·&nbsp; Language Prefect Election</span>
+      <span class="topbar-pill">Vote 2025–26</span>
+    </div>
+
+    <!-- ========= HERO ========= -->
+    <header class="hero" role="banner">
+
+      <!-- Photo -->
+      <div class="photo-wrap" aria-label="Sara Elizabeth Saji">
+        <img src="sara.png" alt="Sara Elizabeth Saji — Candidate for Language Prefect" />
+      </div>
+
+      <div class="hero-eyebrow">Language Prefect</div>
+
+      <h1 class="hero-name">Vote&nbsp;<em>Sara Elizabeth Saji</em></h1>
+      <p class="hero-role">Your Class 12 C Candidate</p>
+
+      <div class="hero-meta">
+        <span class="meta-chip">8 Real Promises</span>
+        <span class="meta-chip">Principal Approved</span>
+        <span class="meta-chip">Website by Sara</span>
+      </div>
+
+      <p class="hero-tagline">
+        No vague slogans. No empty posters.<br />
+        Here is exactly what I will do — and how.
+      </p>
+    </header>
+
+    <div class="section-rule" aria-hidden="true"></div>
+
+    <!-- ========= PROMISES ========= -->
+    <section class="section reveal" aria-labelledby="promisesHeading">
+      <div class="section-header">
+        <div class="section-eyebrow">What I will do</div>
+        <h2 class="section-title" id="promisesHeading">My Promises to You</h2>
+        <p class="section-desc">Terracotta = my original ideas. Green = classic promises, done properly.</p>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- 1. PT Period Reward -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <div class="card-tag unique">Original</div>
+          <div class="card-title">PT Period Reward</div>
+          <ul class="card-list">
+            <li>Monthly English competition between sections of your batch</li>
+            <li>Winning section earns one extra PT period</li>
+            <li>Awarded only when a teacher is absent — zero disruption to lessons</li>
+          </ul>
+          <div class="card-approved">Principal Approved</div>
+        </div>
+
+        <!-- 2. Vocabulary Bank -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <div class="card-tag unique">Original</div>
+          <div class="card-title">Vocabulary Bank for Board Exams</div>
+          <ul class="card-list">
+            <li>200 high-frequency words curated for Classes 9–12</li>
+            <li>Each word has a definition, example sentence, and memory trick</li>
+            <li>Hosted on a website I coded myself — free for everyone</li>
+          </ul>
+        </div>
+
+        <!-- 3. No Judgment Zone -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="card-tag unique">Original</div>
+          <div class="card-title">No Judgment Zone</div>
+          <ul class="card-list">
+            <li>Speak English without the fear of being laughed at</li>
+            <li>No interrupting. No mocking. Period.</li>
+            <li>Student volunteers available to help — not to judge</li>
+          </ul>
+        </div>
+
+        <!-- 4. Essay Feedback Fast Pass -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <div class="card-tag common">Promise</div>
+          <div class="card-title">Essay Feedback Fast Pass</div>
+          <ul class="card-list">
+            <li>English essays reviewed within 24 hours of submission</li>
+            <li>Detailed, useful comments — not just a mark in red ink</li>
+            <li>Feedback focused on improving, not criticising</li>
+          </ul>
+        </div>
+
+        <!-- 5. Word of the Week -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <div class="card-tag common">Promise</div>
+          <div class="card-title">Word of the Week</div>
+          <ul class="card-list">
+            <li>A new vocabulary word every Monday, posted in every classroom</li>
+            <li>Use it correctly in a sentence during the week</li>
+            <li>Get a shout-out in the next announcement</li>
+          </ul>
+        </div>
+
+        <!-- 6. English Help Desk -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="card-tag common">Promise</div>
+          <div class="card-title">English Help Desk</div>
+          <ul class="card-list">
+            <li>Students helping students during the lunch break</li>
+            <li>No teachers. No pressure. Just peer support.</li>
+            <li>Ask anything — grammar, comprehension, writing, speaking</li>
+          </ul>
+        </div>
+
+        <!-- 7. Monthly English Events -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <div class="card-tag common">Promise</div>
+          <div class="card-title">Monthly English Events</div>
+          <ul class="card-list">
+            <li>Debates, speaking games, spelling quizzes, and Condex competitions</li>
+            <li>Winners receive certificates and public recognition</li>
+            <li>Open to all classes — not just the top performers</li>
+          </ul>
+        </div>
+
+        <!-- 8. No Stupid Corrections Day -->
+        <div class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <div class="card-tag common">Promise</div>
+          <div class="card-title">No Stupid Corrections Day</div>
+          <ul class="card-list">
+            <li>Once a month, no marks deducted for minor grammar mistakes</li>
+            <li>The focus shifts entirely to ideas and content</li>
+            <li>Because your thoughts matter more than your commas</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========= HIGHLIGHT BOX ========= -->
+    <div class="highlight-box reveal" role="note">
+      <div class="highlight-box-eyebrow">Classes 9 to 12 — Exclusive</div>
+      <div class="highlight-box-title">Early Access: Vocabulary Bank + Essay Fast Pass Priority</div>
+      <div class="highlight-box-body">
+        Classes 9–12 get <strong>first access</strong> to the Vocabulary Bank the day after I win,
+        plus <strong>priority slots</strong> on the Essay Feedback Fast Pass.
+        Bookmark this page — I'll post the link here directly.
+      </div>
+    </div>
+
+    <!-- ========= HOW THE COMPETITION WORKS ========= -->
+    <div class="hiw-box reveal" role="region" aria-labelledby="hiwHeading">
+      <div class="section-header">
+        <div class="section-eyebrow">Competition Details</div>
+        <h2 class="section-title" id="hiwHeading">How the PT Period Reward Works</h2>
+      </div>
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <div class="hiw-num">1</div>
+          <div class="hiw-text">
+            <strong>Monthly Section Challenge</strong>
+            <span>Each section in your batch competes in a short English activity — speaking, vocabulary, or a quiz.</span>
+          </div>
+        </div>
+        <div class="hiw-step">
+          <div class="hiw-num">2</div>
+          <div class="hiw-text">
+            <strong>Effort is Rewarded</strong>
+            <span>Teachers tick checkboxes for participation and effort — this is a reward system, not a punishment tool.</span>
+          </div>
+        </div>
+        <div class="hiw-step">
+          <div class="hiw-num">3</div>
+          <div class="hiw-text">
+            <strong>Winning Section Gets a PT Period</strong>
+            <span>Awarded only when a teacher is already absent. No class is ever cancelled. Zero disruption.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= CALL TO ACTION ========= -->
+    <section class="cta-section reveal" aria-labelledby="ctaHeading">
+      <p class="cta-eyebrow">The decision is yours</p>
+      <h2 class="cta-heading" id="ctaHeading">Make English<br />better for everyone.</h2>
+      <p class="cta-sub">
+        8 promises. All realistic. All approved or plannable.<br />
+        No fluff. Just work.
+      </p>
+
+      <button class="vote-btn" id="voteBtn" onclick="handleVote()" aria-label="Vote for Sara — Language Prefect">
+        VOTE FOR SARA
+      </button>
+
+      <div class="cta-details">
+        <span class="detail-chip">15 June</span>
+        <span class="detail-chip">Marygiri School</span>
+      </div>
+    </section>
+
+    <!-- ========= QR CODE ========= -->
+    <section class="qr-section reveal" aria-labelledby="qrHeading">
+      <div class="qr-box">
+        <div class="qr-placeholder-sq" aria-label="QR code placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="4.5" y="4.5" width="4" height="4" fill="currentColor" stroke="none"/>
+            <rect x="15.5" y="4.5" width="4" height="4" fill="currentColor" stroke="none"/>
+            <rect x="4.5" y="15.5" width="4" height="4" fill="currentColor" stroke="none"/>
+            <path d="M14 14h2v2h-2zM16 16h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>QR Here</span>
+        </div>
+        <div class="qr-title" id="qrHeading">Share This Page</div>
+        <div class="qr-sub">Scan to send to classmates</div>
+      </div>
+    </section>
+
+    <!-- ========= FOOTER ========= -->
+    <footer role="contentinfo">
+      <p class="footer-text">
+        Promises kept. Principal approved. <strong>Website by Sara.</strong> &nbsp;·&nbsp; Class 12 C
+      </p>
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script>
+    /* =====================
+       Vote modal
+    ===================== */
+    function handleVote() {
+      document.getElementById('voteModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('modalCloseBtn').focus(), 80);
+    }
+    function closeModal() {
+      document.getElementById('voteModal').classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('voteBtn').focus();
+    }
+    document.getElementById('voteModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* =====================
+       Scroll reveal
+    ===================== */
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+    revealEls.forEach(el => io.observe(el));
+
+    /* =====================
+       Card hover lift (subtle)
+       Only enabled on devices that support hover (prevents mobile bugs)
+    ===================== */
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const dx = (e.clientX - r.left - r.width / 2)  / (r.width / 2);
+          const dy = (e.clientY - r.top  - r.height / 2) / (r.height / 2);
+          card.style.transform = `translateY(-5px) rotateX(${-dy * 2.5}deg) rotateY(${dx * 2.5}deg)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+  </script>
+
+</body>
+</html>
